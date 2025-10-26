@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Happy Birthday Pooja 💖</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+    background: url('https://i.postimg.cc/DzfwHT74/bb-jpeg.jpg') no-repeat center center/cover;
+    color: white;
+    position: relative;
+  }
+
+  .card {
+    text-align: center;
+    padding: 30px 20px;
+    animation: fadeIn 2s ease-in-out;
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 182, 185, 0.5); /* semi-transparent pink */
+    border-radius: 20px;
+    max-width: 600px;
+    margin: 50px auto;
+  }
+
+  h1 {
+    font-size: 3rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    animation: glow 1.5s ease-in-out infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #ff5c8d, 0 0 30px #ff3c78; }
+    to { text-shadow: 0 0 20px #fff, 0 0 30px #ff85a1, 0 0 40px #ff5c8d; }
+  }
+
+  .name, .message, .paragraph {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1.5s ease;
+  }
+
+  .name { font-size: 2rem; color: #fff7e6; }
+  .message { font-size: 1.5rem; }
+  .paragraph { font-size: 1.2rem; color: #fff7e6; }
+
+  .show { opacity: 1; transform: translateY(0); }
+
+  .cake {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 120px;
+    height: 80px;
+    background: #ffb6b9;
+    border-radius: 10px;
+    box-shadow: inset 0 5px #ff9a9e;
+    z-index: 2;
+  }
+
+  .candle {
+    position: absolute;
+    top: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 50px;
+    background: repeating-linear-gradient(
+      to bottom,
+      #fff 0,
+      #fff 10px,
+      #ff4081 10px,
+      #ff4081 20px
+    );
+    border-radius: 3px;
+  }
+
+  .flame {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 25px;
+    background: radial-gradient(circle at 50% 20%, #fff7a1, #ff8800 70%, transparent 100%);
+    border-radius: 50%;
+    animation: flicker 0.2s infinite alternate;
+    cursor: pointer;
+  }
+
+  @keyframes flicker {
+    0% { transform: translateX(-50%) scale(1); opacity: 1; }
+    100% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+  }
+
+  .balloon {
+    position: absolute;
+    bottom: -150px;
+    width: 60px;
+    height: 80px;
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    width: 2px;
+    height: 40px;
+    background: white;
+    transform: translateX(-50%);
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    50% { transform: translateY(-400px) rotate(5deg); opacity: 0.8; }
+    100% { transform: translateY(-800px) rotate(-5deg); opacity: 0; }
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  audio { display: none; }
+
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>🎉 Happy Birthday 🎂</h1>
+    <div class="name">Pooja 💖</div>
+    <div class="message" id="message">💍 My Future Wife 💞</div>
+    <div class="Love">🎈 Mazi khebdi pooja. I Love You. Hope you like my birthday wishes 🎈</div>
+    <p class="paragraph">माझी खेबडी  ला happy birthday, तू नेहमी अशीच हसत राहा  माझी जान💞, माझी sweetheart,💞 माझी होणारी बायको...💞. </p>
+  </div>
+
+  <div class="cake" id="cake">
+    <div class="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+  </div>
+
+  <!-- Balloons -->
+  <div class="balloon" style="left:10%; background:#ff6b6b; animation-delay:0s;"></div>
+  <div class="balloon" style="left:30%; background:#ffcc5c; animation-delay:1s;"></div>
+  <div class="balloon" style="left:50%; background:#88d8b0; animation-delay:2s;"></div>
+  <div class="balloon" style="left:70%; background:#a29bfe; animation-delay:3s;"></div>
+  <div class="balloon" style="left:90%; background:#f8a5c2; animation-delay:4s;"></div>
+ 
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7b30f5c783.mp3?filename=happy-birthday-12345.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    const flame = document.getElementById('flame');
+    const message = document.getElementById('message');
+    const name = document.querySelector('.name');
+    const paragraph = document.querySelector('.paragraph');
+
+    flame.addEventListener('click', () => {
+      flame.style.opacity = '0';
+      flame.style.transition = 'opacity 0.5s ease';
+      setTimeout(() => {
+        message.classList.add('show');
+        name.classList.add('show');
+        paragraph.classList.add('show');
+      }, 800);
+    });
+  </script>
+
+</body>
+</html>
